@@ -1,7 +1,8 @@
 stages = []
 
 def add_stage(name, capacity, location):
-    pass
+    new_stage =  [name, capacity, location]
+    return "Stage added"
 
 def delete_stage(name):
     pass
