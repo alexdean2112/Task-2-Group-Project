@@ -7,3 +7,7 @@ from stage_management_main import (
     update_stage,
     view_stage,
 )
+
+def test_add_stage():
+    stages = []
+    assert add_stage("pyramid", 10000, "west field")  == "Stage added"

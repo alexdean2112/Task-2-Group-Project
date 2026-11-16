@@ -1,5 +1,7 @@
+stages = []
+
 def add_stage(name, capacity, location):
-    print("Hello World")
+    pass
 
 def delete_stage(name):
     pass
