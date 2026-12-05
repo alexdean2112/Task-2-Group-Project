@@ -1,4 +1,4 @@
-import csv
+import csv as csv
 
 
 def read_csv(filename):
@@ -16,7 +16,9 @@ def read_csv(filename):
 
 def write_csv(data, filename):
 
-    pass
+    with open(filename, "w", newline="") as csv_file:
+        csv_writer = csv.writer(csv_file)
+        csv_writer.writerows(data)
 
 
 def add_performer():

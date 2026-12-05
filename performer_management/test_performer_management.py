@@ -31,7 +31,7 @@ def test_write_csv():
 
     pmf.write_csv(initial_data, "test_file.csv")
 
-    assert test_data == pmf.read_csv("test_file.csv")
+    assert initial_data == pmf.read_csv("test_file.csv")
 
 
 def test_add_performer():
