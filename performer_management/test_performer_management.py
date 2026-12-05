@@ -53,17 +53,17 @@ def test_update_performer():
 
     initial_data = pmf.read_csv("test_file.csv")
 
-    pmf.update_performer("a", "z", 0, "test_file.csv")
+    assert pmf.update_performer("a", "z", 0, "test_file.csv") == "Pass"
 
     updated_data = pmf.read_csv("test_file.csv")
     assert updated_data == [["z", "b", "c"], ["d", "e", "f"], ["g", "h", "i"]]
 
-    pmf.update_performer("b", "z", 1, "test_file.csv")
+    assert pmf.update_performer("b", "z", 1, "test_file.csv") == "Pass"
 
     updated_data = pmf.read_csv("test_file.csv")
     assert updated_data == [["z", "z", "c"], ["d", "e", "f"], ["g", "h", "i"]]
 
-    pmf.update_performer("c", "z", 2, "test_file.csv")
+    assert pmf.update_performer("c", "z", 2, "test_file.csv") == "Pass"
 
     updated_data = pmf.read_csv("test_file.csv")
     assert updated_data == [["z", "z", "z"], ["d", "e", "f"], ["g", "h", "i"]]
@@ -73,4 +73,24 @@ def test_update_performer():
 
 def test_delete_performer():
 
-    pass
+    initial_data = pmf.read_csv("test_file.csv")
+
+    assert pmf.delete_performer("a", 0, "test_file.csv") == "Pass"
+
+    updated_data = pmf.read_csv("test_file.csv")
+    assert updated_data == [["d", "e", "f"], ["g", "h", "i"]]
+
+    assert pmf.delete_performer("e", 1, "test_file.csv") == "Pass"
+
+    updated_data = pmf.read_csv("test_file.csv")
+    assert updated_data == [["g", "h", "i"]]
+
+    assert pmf.delete_performer("i", 2, "test_file.csv") == "Pass"
+
+    updated_data = pmf.read_csv("test_file.csv")
+    assert updated_data == []
+
+    assert pmf.delete_performer(
+        "a", 0, "test_file.csv") == "Fail - Value Not Found"
+
+    pmf.write_csv(initial_data, "test_file.csv")
