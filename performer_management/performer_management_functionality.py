@@ -21,9 +21,23 @@ def write_csv(data, filename):
         csv_writer.writerows(data)
 
 
-def add_performer():
+def add_performer(name, genre, email, filename):
 
-    pass
+    if name == "":
+        return "Fail - Name"
+    elif genre == "":
+        return "Fail - Genre"
+    elif email == "":
+        return "Fail - Email"
+
+    data = read_csv(filename)
+
+    new_performer = [name, genre, email]
+    data.append(new_performer)
+
+    write_csv(data, filename)
+
+    return "Pass"
 
 
 def update_performer():
