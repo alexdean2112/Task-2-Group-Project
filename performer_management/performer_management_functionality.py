@@ -3,7 +3,15 @@ import csv
 
 def read_csv(filename):
 
-    pass
+    data = []
+
+    with open(filename, "r") as csv_file:
+        csv_reader = csv.reader(csv_file)
+
+        for line in csv_reader:
+            data.append(line)
+
+    return data
 
 
 def write_csv(data, filename):
