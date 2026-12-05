@@ -59,6 +59,20 @@ def update_performer(initial_value, update_value, integer, filename):
     return "Pass"
 
 
-def delete_performer():
+def delete_performer(variable, integer, filename):
 
-    pass
+    data = read_csv(filename)
+    new_data = []
+
+    for item in data:
+        if item[integer] == variable:
+            pass
+        else:
+            new_data.append(item)
+
+    if data == new_data:
+        return "Fail - Value Not Found"
+
+    write_csv(new_data, filename)
+
+    return "Pass"
