@@ -36,7 +36,14 @@ def test_write_csv():
 
 def test_add_performer():
 
-    pass
+    initial_data = pmf.read_csv("test_file.csv")
+
+    assert pmf.add_performer("", "b", "c", "test_file.csv") == "Fail - Name"
+    assert pmf.add_performer("a", "", "c", "test_file.csv") == "Fail - Genre"
+    assert pmf.add_performer("a", "b", "", "test_file.csv") == "Fail - Email"
+    assert pmf.add_performer("j", "k", "l", "test_file.csv") == "Pass"
+
+    pmf.write_csv(initial_data, "test_file.csv")
 
 
 def test_update_performer():
