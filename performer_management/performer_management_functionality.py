@@ -40,9 +40,23 @@ def add_performer(name, genre, email, filename):
     return "Pass"
 
 
-def update_performer():
+def update_performer(initial_value, update_value, integer, filename):
 
-    pass
+    if update_value == "":
+        return "Fail - Invalid Entry"
+
+    data = read_csv(filename)
+    new_data = []
+    for item in data:
+        if item[integer] == initial_value:
+            item[integer] = update_value
+            new_data.append(item)
+        else:
+            new_data.append(item)
+
+    write_csv(new_data, filename)
+
+    return "Pass"
 
 
 def delete_performer():

@@ -48,21 +48,24 @@ def test_add_performer():
 
 def test_update_performer():
 
+    assert pmf.update_performer(
+        "a", "", 0, "test_file.csv") == "Fail - Invalid Entry"
+
     initial_data = pmf.read_csv("test_file.csv")
 
     pmf.update_performer("a", "z", 0, "test_file.csv")
 
-    updated_data = pmf.read_csv("CSV/update_test_file.csv")
+    updated_data = pmf.read_csv("test_file.csv")
     assert updated_data == [["z", "b", "c"], ["d", "e", "f"], ["g", "h", "i"]]
 
     pmf.update_performer("b", "z", 1, "test_file.csv")
 
-    updated_data = pmf.read_csv("CSV/update_test_file.csv")
+    updated_data = pmf.read_csv("test_file.csv")
     assert updated_data == [["z", "z", "c"], ["d", "e", "f"], ["g", "h", "i"]]
 
     pmf.update_performer("c", "z", 2, "test_file.csv")
 
-    updated_data = pmf.read_csv("CSV/update_test_file.csv")
+    updated_data = pmf.read_csv("test_file.csv")
     assert updated_data == [["z", "z", "z"], ["d", "e", "f"], ["g", "h", "i"]]
 
     pmf.write_csv(initial_data, "test_file.csv")
