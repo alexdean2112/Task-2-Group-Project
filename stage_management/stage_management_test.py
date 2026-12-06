@@ -24,16 +24,22 @@ def test_delete_stage():
     assert delete_stage("Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch") == "\nStage not found."
     
     
-def test_view_stage(name):
+def test_view_stage():
     stage_management_main.stages.clear()
     add_stage("main stage", 15000, "north field")
-    assert view_stage("main stage") == ["main stage", 15000, "north field"]
+    assert view_stage("main stage") == True
     assert view_stage("Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch") == "\nStage not found."
     assert view_stage(67) == "\nStage not found."
 
 
-def test_update_stage(name):
-    pass
+def test_update_stage():
+    assert update_stage("main stage", "capacity", 1965) == "Stage updated."
+    assert stage_management_main.stages[0] == ["main stage", 1965, "north field"]
+    assert update_stage("main stage", "name", "side stage") == "Stage updated."
+    assert stage_management_main.stages[0] == ["side stage", 1965, "north field"]
+    assert update_stage("main stage", "location", "south field") == "Stage updated."
+    assert stage_management_main.stages[0] == ["side stage", 1965, "south field"]
+            
 
 def test_stage_main():
     pass
