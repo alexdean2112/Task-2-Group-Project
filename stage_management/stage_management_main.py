@@ -64,7 +64,7 @@ def view_stage(name):
             return True
     return "\nStage not found." 
 
-def update_stage(name):
+def update_stage(name,updated_field,new_value):
     pass
 
 def stage_main():
