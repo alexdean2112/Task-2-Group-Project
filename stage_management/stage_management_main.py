@@ -1,10 +1,23 @@
+import csv
 stages = []
+
+'''This function reads the CSV file contaning the stage details and fills a list with
+them. Each stage is added as a list containing name, capacity and location.'''
+
+def stages_readcsv():
+    with open('stages_sample.csv') as stages_csv:
+        stages_reader = csv.reader(stages_csv) # Uses the csv module to read csv file.
+        # This skips the first line, so the column names are not iterated through
+        next(stages_reader) 
+        for line in stages_reader:
+            stages.append(line) 
+        return True
 
 '''Function to add a new stage to the global list of stages. Function takes
 details of the stage as arguments and returns a truth value if successful.
 error messages to be returned otherwise.'''
 
-def add_stage(name, capacity, location):
+def add_stage(name, capacity: int, location):
     try:
         # Creates local list with stage details and cleans input.
         new_stage =  [name.strip().casefold(), capacity, 
@@ -17,7 +30,7 @@ def add_stage(name, capacity, location):
     if any(value is None or value == "" for value in new_stage):
         return "\nNew stage cannot contain empty values."
     stages.append(new_stage) # Adds new stage to list
-    return new_stage in stages # Returns 
+    return new_stage in stages # Returns True 
 
 
 def delete_stage(name):
@@ -30,6 +43,7 @@ def update_stage(name):
     pass
 
 def stage_main():
+    # Make sure stage capacity is sent as integer
     pass
 
 def stage_menu(choice):
