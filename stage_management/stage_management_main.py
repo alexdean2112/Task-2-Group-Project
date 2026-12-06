@@ -1,5 +1,9 @@
 import csv
 stages = []
+'''TO DO:
+    -Normalise view_stages output
+    -stages_writecsv'''
+
 
 '''This function reads the CSV file contaning the stage details and fills a list with
 them. Each stage is added as a list containing name, capacity and location.'''
@@ -35,6 +39,7 @@ def add_stage(name, capacity: int, location):
 
 def delete_stage(name):
     try:
+        # Standardise input to match those stored in main list.
         cleaned_name = name.strip().casefold()
     except:
         return "\nStage not found."
@@ -47,7 +52,17 @@ def delete_stage(name):
     
 
 def view_stage(name):
-    pass
+    try:
+        # Standardise input to match those stored in main list.
+        cleaned_name = name.strip().casefold()
+    except:
+        return "\nStage not found."
+    for stage in stages:
+        if stage[0].strip().casefold() == cleaned_name:
+            for details in stage:
+                print(details)
+            return True
+    return "\nStage not found." 
 
 def update_stage(name):
     pass
