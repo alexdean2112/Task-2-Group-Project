@@ -10,12 +10,14 @@ from stage_management_main import (
 )
 
 def test_add_stage():
-    stages = []
+    stage_management_main.stages.clear()
     assert add_stage("pyramid", 10000, "west field")  == True
+    assert add_stage("pyramid", 0, "west field")  == "\nPlease enter a valid capacity."
     assert add_stage("pyramid",-1 , "west field")  == "\nPlease enter a valid capacity."
     assert add_stage("pyramid", "10000", "west field")  == "\nPlease enter a valid capacity."
     
 def test_delete_stage():
+    stage_management_main.stages.clear()
     add_stage("main stage", 15000, "north field")
     assert delete_stage("main stage") == "Stage deleted."
     assert stage_management_main.stages == []
