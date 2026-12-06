@@ -25,7 +25,12 @@ def test_delete_stage():
     
     
 def test_view_stage(name):
-    pass
+    stage_management_main.stages.clear()
+    add_stage("main stage", 15000, "north field")
+    assert view_stage("main stage") == ["main stage", 15000, "north field"]
+    assert view_stage("Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch") == "\nStage not found."
+    assert view_stage(67) == "\nStage not found."
+
 
 def test_update_stage(name):
     pass
