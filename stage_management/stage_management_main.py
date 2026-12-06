@@ -34,7 +34,17 @@ def add_stage(name, capacity: int, location):
 
 
 def delete_stage(name):
-    pass
+    try:
+        cleaned_name = name.strip().casefold()
+    except:
+        return "\nStage not found."
+    for stage in stages:
+        if stage[0].strip().casefold() == cleaned_name:
+            stages.remove(stage)
+            return "Stage deleted."
+    return "\nStage not found."        
+    
+    
 
 def view_stage(name):
     pass
@@ -48,6 +58,3 @@ def stage_main():
 
 def stage_menu(choice):
     pass
-
-stage_main()
-print(add_stage("pyramid", 10000, "west field"))
