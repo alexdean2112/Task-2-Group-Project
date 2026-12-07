@@ -19,10 +19,12 @@ def test_add_vendor():
     assert len(vendor_management.vendors) == 1
 
 def test_view_vendor():
-    """    assert vendor_management.vendors.clear()
+    vendor_management.vendors.clear()
     add_vendor("Chuck", "Burger", "South Field")
-    assert view_vendor() == ["chuck","burger","south field"]"""
-    pass
+    assert view_vendor("Chuck") == {"name": "chuck", "food_type": "burger", "pitch_location": "south field"}
+    assert view_vendor("CHUCK") == {"name": "chuck", "food_type": "burger", "pitch_location": "south field"}
+    assert view_vendor("Taco Town") == "Vendor Not Found."
+    assert view_vendor(42) == "Wrong data type input."
 
 def test_update_vendor():
     pass
