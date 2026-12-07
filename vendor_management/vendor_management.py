@@ -24,7 +24,7 @@ def view_vendor(name):
             return vendor
     return "Vendor Not Found."
 
-def update_vendor(name, food_type, pitch_location):
+def update_vendor(name, updated_field, new_value):
     pass
 
 def delete_vendor(name):
