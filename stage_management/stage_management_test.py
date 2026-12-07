@@ -33,11 +33,14 @@ def test_view_stage():
 
 
 def test_update_stage():
+    stage_management_main.stages.clear()
+    add_stage("main stage", 15000, "north field")
+    assert update_stage("grain stage", "capacity", 1965) == "\nStage not found."
     assert update_stage("main stage", "capacity", 1965) == "Stage updated."
     assert stage_management_main.stages[0] == ["main stage", 1965, "north field"]
     assert update_stage("main stage", "name", "side stage") == "Stage updated."
     assert stage_management_main.stages[0] == ["side stage", 1965, "north field"]
-    assert update_stage("main stage", "location", "south field") == "Stage updated."
+    assert update_stage("side stage", "location", "south field") == "Stage updated."
     assert stage_management_main.stages[0] == ["side stage", 1965, "south field"]
             
 

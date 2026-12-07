@@ -65,10 +65,34 @@ def view_stage(name):
     return "\nStage not found." 
 
 def update_stage(name,updated_field,new_value):
-    pass
+    
+    
+    
+    try:
+        # Standardise input to match those stored in main list.
+        cleaned_name = name.strip().casefold()
+        cleaned_field = updated_field.strip().casefold()
+        if cleaned_field == "capacity":
+            if cleaned_field <= 0: return "\nPlease enter a valid capacity."
+    except ValueError:
+        return "\n Capacity should be a number."
+    except:
+        return "\nStage not found."
+   
+    if cleaned_field == "name": index = 0
+    elif cleaned_field == "capacity": index = 1
+    elif cleaned_field == "location": index = 2
+    for stage in stages:
+        if stage[0].strip().casefold() == cleaned_name:
+            stage[index] = new_value
+            return "Stage updated."
+    return "\nStage not found."
+        
+        
 
 def stage_main():
     # Make sure stage capacity is sent as integer
+    # For update_stage should be same (make sure if capacity then integer)
     pass
 
 def stage_menu(choice):
