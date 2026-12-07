@@ -15,7 +15,14 @@ def add_vendor(name, food_type, pitch_location):
     return "Vendor Added."
 
 def view_vendor(name):
-    pass
+    try:
+        standardised_name = name.strip().casefold()
+    except AttributeError:
+        return "Wrong data type input."
+    for vendor in vendors:
+        if vendor["name"] == standardised_name:
+            return vendor
+    return "Vendor Not Found."
 
 def update_vendor(name, food_type, pitch_location):
     pass
