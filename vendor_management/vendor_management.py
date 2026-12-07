@@ -25,7 +25,20 @@ def view_vendor(name):
     return "Vendor Not Found."
 
 def update_vendor(name, updated_field, new_value):
-    pass
+    try:
+        standardised_name = name.strip().casefold()
+        standardised_value = new_value.strip().casefold()
+    except AttributeError:
+        return "Wrong data type input."
+    if updated_field not in ["name", "food_type", "pitch_location"]:
+        return "Invalid Field."
+    if standardised_value == "":
+        return "Empty Input."
+    for vendor in vendors:
+        if vendor["name"] == standardised_name:
+            vendor[updated_field] = standardised_value
+            return "Vendor Updated."
+    return "Vendor Not Found."
 
 def delete_vendor(name):
     pass
