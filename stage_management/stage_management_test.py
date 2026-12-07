@@ -43,12 +43,6 @@ def test_update_stage():
     assert update_stage("side stage", "location", "south field") == "Stage updated."
     assert stage_management_main.stages[0] == ["side stage", 1965, "south field"]
             
-
-def test_stage_main():
-    pass
-
-def test_stage_menu(choice):
-    pass
     
     
     
