@@ -40,4 +40,9 @@ def test_update_vendor():
     assert update_vendor("Chuck's Grill", "food_type", 42) == "Wrong data type input."
 
 def test_delete_vendor():
-    pass
+    vendor_management.vendors.clear()
+    add_vendor("Chuck", "Burger", "South Field")
+    assert delete_vendor("Chuck") == "Vendor Deleted."
+    assert vendor_management.vendors == []
+    assert delete_vendor("Taco Town") == "Vendor Not Found."
+    assert delete_vendor(42) == "Wrong data type input."
