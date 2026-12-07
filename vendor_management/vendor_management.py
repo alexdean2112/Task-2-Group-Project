@@ -41,4 +41,12 @@ def update_vendor(name, updated_field, new_value):
     return "Vendor Not Found."
 
 def delete_vendor(name):
-    pass
+    try:
+        standardised_name = name.strip().casefold()
+    except AttributeError:
+        return "Wrong data type input."
+    for vendor in vendors:
+        if vendor["name"] == standardised_name:
+            vendors.remove(vendor)
+            return "Vendor Deleted."
+    return "Vendor Not Found."
