@@ -133,9 +133,11 @@ def stage_main():
                         break
                     except:
                         capacity = input("Capacity should be a whole number with no letters.")
-                if add_stage(name,capacity,location) == True:
+                result = (add_stage(name,capacity,location))
+                if result == True:
                     print("Stage added.")
-            
+                else:
+                    print(result)
             elif choice == 2:
                 name = input("Please enter the name of the stage you would like to delete: ")
                 print(delete_stage(name))
