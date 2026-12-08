@@ -1,4 +1,5 @@
 vendors = []
+import csv
 
 def add_vendor(name, food_type, pitch_location):
     if type(name) != str or type(food_type) != str or type(pitch_location) != str:
@@ -50,3 +51,12 @@ def delete_vendor(name):
             vendors.remove(vendor)
             return "Vendor Deleted."
     return "Vendor Not Found."
+
+def vendors_writecsv(vendors="vendors_sample.csv"):
+    with open ('vendors_sample.csv', 'w', newline='') as vendor_csv:
+        vendors_writer = csv.writer(vendor_csv)
+        vendors_writer.writerow(["name", "food_type", "pitch_location"])
+        vendors_writer.writerows(vendors)
+
+def vendors_readcsv(vendors="vendors_sample.csv"):
+    pass
