@@ -1,5 +1,4 @@
 import csv
-stages = []
 '''TO DO:
     -Normalise view_stages output
     -stages_writecsv'''
@@ -9,18 +8,18 @@ stages = []
 them. Each stage is added as a list containing name, capacity and location.'''
 
 def stages_readcsv():
+    stages = []
     with open('stages_sample.csv','r') as stages_csv:
         stages_reader = csv.reader(stages_csv) # Uses the csv module to read csv file.
         # This skips the first line, so the column names are not iterated through
         next(stages_reader) 
         for line in stages_reader:
             stages.append(line) 
-        return True
+        return stages
 
-def stages_writecsv():
+def stages_writecsv(stages):
     with open('stages_sample.csv','w',newline='') as stages_csv:
         writer = csv.writer(stages_csv)
-        stages_csv.truncate()
         writer.writerow(["name","capacity","location"]) 
         writer.writerows(stages)
 
@@ -30,6 +29,7 @@ details of the stage as arguments and returns a truth value if successful.
 error messages to be returned otherwise.'''
 
 def add_stage(name, capacity: int, location):
+    stages = stages_readcsv()
     try:
         # Creates local list with stage details and cleans input.
         new_stage =  [name.strip().casefold(), capacity, 
@@ -42,23 +42,26 @@ def add_stage(name, capacity: int, location):
     if any(value is None or value == "" for value in new_stage):
         return "\nNew stage cannot contain empty values."
     stages.append(new_stage) # Adds new stage to list
-    stages_writecsv()
+    stages_writecsv(stages)
     return new_stage in stages # Returns True 
 
 
 def delete_stage(name):
+    stages = stages_readcsv()
     # Standardise input to match those stored in main list.
     cleaned_name = name.strip().casefold()
     for stage in stages:
         if stage and stage[0].strip().casefold() == cleaned_name:
             stages.remove(stage)
-            stages_writecsv()
+            stages_writecsv(stages)
             return "Stage deleted."
     return "\nStage not found."        
     
     
 
 def view_stage(name):
+    stages = stages_readcsv()
+    count = 0
     try:
         # Standardise input to match those stored in main list.
         cleaned_name = name.strip().casefold()
@@ -67,13 +70,16 @@ def view_stage(name):
     for stage in stages:
         if stage and stage[0].strip().casefold() == cleaned_name:
             for details in stage:
-                print(details)
+                if count == 0 : print(f"\nStage name: {details}")
+                if count == 1 : print(f"Stage capacity: {details}")
+                if count == 2 : print(f"Stage location: {details}")
+                count += 1
             return True
     return "\nStage not found." 
 
 def update_stage(name,updated_field,new_value):
     
-    
+    stages = stages_readcsv()
     
     try:
         # Standardise input to match those stored in main list.
@@ -94,7 +100,7 @@ def update_stage(name,updated_field,new_value):
     for stage in stages:
         if stage and stage[0].strip().casefold() == cleaned_name:
             stage[index] = new_value
-            stages_writecsv()
+            stages_writecsv(stages)
             return "Stage updated."
     return "\nStage not found."
         
@@ -103,7 +109,6 @@ def update_stage(name,updated_field,new_value):
 def stage_main():
     # Make sure stage capacity is sent as integer
     # For update_stage should be same (make sure if capacity then integer)
-    stages_readcsv()
     while True:
         menu_choice = input("\nEnter 1 to display stage management menu."
                       "\nEnter 0 to return to main menu : ")
@@ -144,7 +149,10 @@ def stage_main():
 
             elif choice == 3:
                 name = input("Please enter the name of the stage you would like to view: ")
-                print(view_stage(name))
+                result = (view_stage(name))
+                if result==True:continue
+                else:
+                    print(result)
                 
             elif choice == 4:
                 name = input("Please enter the name of the stage you would like to update: ")
