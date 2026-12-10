@@ -1,5 +1,6 @@
-"name,price,quantity",,
+name,price,quantity
 Standard,25,200
 Deluxe,20,50
-VIP,40.0,200
-Seated,60.0,40
+VIP,40,200
+Seated,60,40
+TEST,5,5
