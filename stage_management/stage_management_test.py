@@ -1,6 +1,6 @@
 import pytest
 import stage_management_main
-from stage_management_main import (
+from stage_management.stage_management_main import (
     add_stage,
     delete_stage,
     stage_main,

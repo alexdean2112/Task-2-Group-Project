@@ -164,4 +164,3 @@ def stage_main():
             else:
                 print("Please enter a whole number between 0 and 4.")
             
-stage_main()
