@@ -1,1 +1,7 @@
-stage_name,performer_name,start_time,end_time
+stage,performer,start,end
+Acoustic Tent,a,1530,1630
+Dance Arena,d,1600,1730
+Dance Arena,g,1800,1930
+Campfire Corner,a,1900,1945
+Headliner Arena,g,2000,2130
+Acoustic Tent,j,1700,1800
