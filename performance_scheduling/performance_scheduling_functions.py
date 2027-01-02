@@ -38,7 +38,7 @@ def assign_performer(stage, performer, start, end):
     else:
         return "Invalid time"
     for item in schedule:
-        if item == schedule[0]: continue
+        if item == schedule[0]: continue # Skip over first line of csv
         if item[0] == stage:
             if start < int(item[3]) and start > int(item[2]):
                 return "Scheduling clash"
