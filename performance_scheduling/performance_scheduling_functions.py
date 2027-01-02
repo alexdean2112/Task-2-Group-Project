@@ -17,11 +17,14 @@ def assign_performer(stage, performer, start, end):
     for item in stages:
         if item[0] == stage:
             stage_exists = True
+            stage_capacity = item[1]
+            stage_location = item[2]
     if stage_exists == False:
         return "Stage not found"
     for item in performers:
         if item[0] == performer:
             performer_exists = True
+            performer_genre = item[1]
     if performer_exists == False:
         return "Performer not found"
 
@@ -46,7 +49,7 @@ def assign_performer(stage, performer, start, end):
             if end < int(item[3]) and end > int(item[2]):
                 return "Scheduling clash"
     
-    data = [stage,performer,start,end]
+    data = [stage,performer,start,end,stage_capacity,stage_location,performer_genre]
     schedule.append(data)
     write_csv(schedule , "performance_scheduling/performance_scheduling.csv")
     return "Performer assigned"

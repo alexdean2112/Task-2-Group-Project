@@ -1,7 +1,4 @@
-stage,performer,start,end
-Acoustic Tent,a,1530,1630
-Dance Arena,d,1600,1730
-Dance Arena,g,1800,1930
-Campfire Corner,a,1900,1945
-Headliner Arena,g,2000,2130
-Acoustic Tent,j,1700,1800
+stage,performer,start,end,capacity,location,genre
+Acoustic Tent,a,1800,1900,800,Woodland Walk,b
+please work,d,1900,2030,15000,North Field,e
+Dance Arena,a,2000,2100,6000,East Field,b
