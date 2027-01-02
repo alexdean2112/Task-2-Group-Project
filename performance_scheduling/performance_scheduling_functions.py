@@ -14,6 +14,7 @@ def assign_performer(stage, performer, start, end):
     # print(stages,performers)
     stage_exists = False
     performer_exists = False
+    # Check if stage and performer exist
     for item in stages:
         if item[0] == stage:
             stage_exists = True
